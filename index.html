@@ -1,0 +1,222 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeckoPay — Smart Solana Payments and Wallet Companion</title>
+<meta name="description" content="Pay any USD bill with any Solana token at live CoinGecko rates, check token safety in 3 seconds, and share Split Blink payment links.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#070b12;color:#f8fafc;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none}
+body::before{width:560px;height:560px;background:rgba(141,198,63,.16);top:-220px;left:-160px}
+body::after{width:520px;height:520px;background:rgba(153,69,255,.14);bottom:-260px;right:-160px}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:auto;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #263248;background:#0f172acc;border-radius:999px;padding:8px 13px;font-size:12px;color:#cbd5e1}
+.dot{width:8px;height:8px;border-radius:50%;background:#8dc63f;box-shadow:0 0 12px #8dc63f}
+button{font:inherit;cursor:pointer}.ghost{background:#0f172a;border:1px solid #334155;color:#a3e635;border-radius:999px;padding:8px 13px;font-weight:700;font-size:12px}
+.layout{display:grid;grid-template-columns:1fr 460px;gap:34px;align-items:start;margin-top:26px}
+.hero{padding-top:34px}.eyebrow{color:#a3e635;font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+h1{font-family:'Plus Jakarta Sans';font-size:clamp(42px,6vw,72px);line-height:.98;margin:14px 0}
+.grad{background:linear-gradient(92deg,#8dc63f,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#aeb9cb;font-size:18px;line-height:1.65;max-width:560px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0;max-width:560px}
+.stat{background:#0f172ab8;border:1px solid #22304a;border-radius:18px;padding:16px;text-align:center}
+.stat b{font-family:'Plus Jakarta Sans';font-size:22px;color:#a3e635;display:block}.stat span{font-size:10px;letter-spacing:.12em;color:#94a3b8;text-transform:uppercase}
+.guide{display:grid;gap:10px;max-width:560px}.guide div{background:#0f172a99;border:1px solid #22304a;border-radius:16px;padding:13px 15px;color:#cbd5e1;font-size:14px}
+.guide b{color:#fff}
+.phone{background:#0f172af2;border:1px solid #263248;border-radius:32px;overflow:hidden;box-shadow:0 30px 80px #0009}
+.head{padding:18px 20px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #1e293b}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#8dc63f,#10b981);display:grid;place-items:center;font-size:21px}
+.brand h2{font-family:'Plus Jakarta Sans';margin:0;font-size:18px}.brand small{color:#94a3b8}.brand small b{color:#a3e635}
+.controls{display:flex;gap:7px}.controls button{border:1px solid #334155;background:#1e293b;color:#e2e8f0;border-radius:12px;padding:8px 10px;font-weight:700;font-size:12px}
+#walletBtn{background:#8dc63f;color:#0f172a;border:0}
+.ticker{display:flex;gap:14px;overflow-x:auto;padding:10px 20px;background:#090d16;border-bottom:1px solid #1e293b;font-size:12px;color:#94a3b8;white-space:nowrap}
+.ticker b{color:#fff}.up{color:#34d399}.down{color:#fb7185}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 18px 4px;background:#090d16;border:1px solid #1e293b;padding:5px;border-radius:16px}
+.tabs button{border:0;background:transparent;color:#94a3b8;border-radius:12px;padding:10px 4px;font-weight:800;font-size:12px}
+.tabs button.on{background:#1e293b;color:#fff}
+section{padding:14px 18px 20px}.card{background:#151e2e;border:1px solid #263248;border-radius:20px;padding:16px;margin-bottom:13px}
+.card h3{margin:0 0 4px;font-size:15px}.muted{color:#94a3b8;font-size:12px;line-height:1.55}
+.presets{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.presets button{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700}
+.amount{background:#090d16;border:1px solid #263248;border-radius:16px;padding:13px}.amount label{font-size:12px;color:#94a3b8;display:flex;justify-content:space-between}
+.amount input{width:100%;background:transparent;border:0;color:#fff;font-family:'Plus Jakarta Sans';font-size:34px;font-weight:800;outline:0;margin-top:4px}
+.tokens{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0}
+.tok{background:#0f172a;border:1px solid #263248;color:#94a3b8;border-radius:14px;padding:9px 2px;font-weight:800;font-size:11px;display:grid;justify-items:center;gap:5px}
+.tok img{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#1e293b}
+.tok.on{border-color:#8dc63f;color:#fff;background:rgba(141,198,63,.12)}
+.verdict{border-radius:16px;padding:14px;border:1px solid #065f46;background:rgba(16,185,129,.1)}
+.verdict.warn{border-color:#92400e;background:rgba(245,158,11,.1)}
+.verdict b{font-size:13px}.verdict p{color:#cbd5e1;font-size:12px;line-height:1.55;margin:5px 0}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #ffffff22;padding-top:10px;margin-top:10px;font-size:12px;color:#94a3b8}
+.row strong{color:#fff;font-size:15px;text-align:right}
+.cta{width:100%;border:0;border-radius:16px;padding:15px;background:linear-gradient(92deg,#8dc63f,#34d399);color:#0f172a;font-family:'Plus Jakarta Sans';font-weight:800;font-size:14px}
+.cta:disabled{opacity:.55;cursor:wait}
+.search{display:flex;gap:8px}.search input,.field{flex:1;min-width:0;background:#090d16;border:1px solid #334155;color:#fff;border-radius:12px;padding:11px;font:inherit;font-size:13px}
+.search button{background:#8dc63f;border:0;border-radius:12px;padding:0 16px;font-weight:800;color:#0f172a}
+.result{display:flex;gap:12px;align-items:center}.result img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#1e293b}
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;background:rgba(16,185,129,.15);color:#34d399;font-size:11px;font-weight:800}
+.badge.warn{background:rgba(245,158,11,.15);color:#fbbf24}.badge.bad{background:rgba(244,63,94,.15);color:#fb7185}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.mini{background:#0f172a;border-radius:12px;padding:10px;font-size:11px;color:#94a3b8}.mini b{display:block;color:#fff;font-size:13px;margin-top:3px}
+.blink{background:linear-gradient(135deg,#052e16,#0f172a 55%,#2e1065);border:1px solid #334155;border-radius:20px;padding:16px;margin-bottom:12px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.quotes div{background:#1e293bcc;border:1px solid #334155;border-radius:13px;padding:10px;text-align:center;font-size:11px;color:#94a3b8}.quotes b{display:block;color:#fff;margin-top:3px}
+.foot{padding:12px 20px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;font-size:11px;color:#94a3b8}.foot b{color:#a3e635}
+.drawer{display:none;margin-top:14px;background:#090d16;border:1px solid rgba(141,198,63,.45);border-radius:18px;padding:15px;font-size:12px;color:#94a3b8}
+.drawer.open{display:block}.drawer code{color:#a3e635;word-break:break-all}
+.modal{display:none;position:fixed;inset:0;background:#020617cc;z-index:9;place-items:center;padding:18px}.modal.open{display:grid}
+.sheet{max-width:390px;width:100%;background:#0f172a;border:1px solid #334155;border-radius:26px;padding:22px;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1e293b;border:1px solid #8dc63f;color:#fff;border-radius:999px;padding:10px 16px;font-size:12px;font-weight:700;display:none;z-index:10;max-width:92vw;text-align:center}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:18px}.hero{padding-top:8px;text-align:center}.lead,.stats,.guide{margin-left:auto;margin-right:auto}.phone{max-width:460px;margin:auto;width:100%}}
+</style></head><body><div class="wrap">
+<div class="top"><span class="pill"><span class="dot"></span>Superteam Earn · Long Tail Consumer Apps</span><button class="ghost" id="xrayBtn">API X-Ray</button></div>
+<div class="layout">
+<div class="hero"><div class="eyebrow">GeckoPay</div><h1>Pay with any Solana token, <span class="grad">priced live.</span></h1>
+<p class="lead">Merchant gets exact USDC value. You pay from the token already in your wallet — CoinGecko checks the rate, pool depth and safety before you sign.</p>
+<div class="stats"><div class="stat"><b>3 tabs</b><span>Pay · Companion · Blink</span></div><div class="stat"><b>Live</b><span>CoinGecko rates</span></div><div class="stat"><b>0 keys</b><span>In frontend</span></div></div>
+<div class="guide"><div><b>Smart Pay</b> — enter a USD bill, pick SOL, USDC, JUP, BONK or SKR, see the exact amount.</div>
+<div><b>Companion</b> — check any ticker or mint in 3 seconds, plain-English verdict.</div>
+<div><b>Split Blink</b> — make a shareable payment link with live token quotes.</div></div>
+<div class="drawer" id="drawer"><b style="color:#fff">CoinGecko API X-Ray</b><p id="xrayBody">Endpoints used live from your browser. No mock prices.</p></div>
+</div>
+
+<main class="phone">
+<header class="head"><div class="brand"><div class="logo">🦎</div><div><h2>GeckoPay</h2><small>Powered by <b>CoinGecko API</b> · Solana Mainnet</small></div></div>
+<div class="controls"><button id="currencyBtn">USD $</button><button id="walletBtn">Connect Wallet</button></div></header>
+<div class="ticker" id="ticker">Loading live CoinGecko rates…</div>
+<nav class="tabs"><button class="on" data-tab="pay">Smart Pay</button><button data-tab="health">Companion</button><button data-tab="blink">Split Blink</button></nav>
+
+<section id="view-pay">
+<div class="card"><h3 id="merchantTitle">Kopi and Dinner Split</h3><div class="muted">Merchant receives exact USDC value · zero price guesswork</div>
+<div class="presets"><button data-bill="12" data-title="Matcha and Croissant">$12 Coffee</button><button data-bill="45" data-title="Kopi and Dinner Split">$45 Dinner Split</button><button data-bill="120" data-title="Weekend Villa Share">$120 Villa</button></div>
+<div class="amount"><label><span>You want to pay (USD)</span><span id="localHint">—</span></label><input id="usdInput" type="number" min="0.1" step="0.5" value="45"></div></div>
+<div class="card"><h3>Pay using a token</h3><div class="muted" id="tokenMeta">Loading live token data…</div><div class="tokens" id="tokenGrid"></div>
+<div class="verdict" id="verdict"><b id="verdictTitle">Checking live pool…</b><p id="verdictDesc">CoinGecko onchain data loading.</p>
+<div class="row"><span>Exact amount deducted</span><span><strong id="exactAmount">—</strong><br><span id="unitRate">—</span></span></div></div></div>
+<button class="cta" id="payBtn" disabled>Loading live quote…</button>
+<p class="muted" style="text-align:center">Review only — GeckoPay never signs or sends a transaction for you.</p>
+</section>
+
+<section id="view-health" hidden>
+<div class="card"><h3>Wallet Companion</h3><p class="muted" id="walletInfo">Connect Phantom to see your address and live SOL balance. Read-only, no signature requested here.</p></div>
+<div class="card"><h3>3-Second Token Safety Check</h3><p class="muted">Any ticker, token name or Solana mint. Try GTA6, POPCAT or SKR.</p>
+<div class="search"><input id="lookupInput" value="POPCAT" placeholder="Ticker, name or mint"><button id="lookupBtn">Check</button></div>
+<div id="lookupResult" style="margin-top:13px" class="muted">Loading live check…</div></div>
+<div class="card"><h3>Long-tail watch: SKR</h3><div id="skrCard" class="muted">Loading live SKR safety…</div></div>
+</section>
+
+<section id="view-blink" hidden>
+<div class="card"><h3>Create a Split Blink</h3><p class="muted">Share a payment link. Quotes update from live CoinGecko rates.</p>
+<label class="muted">Payment title</label><input class="field" id="blinkTitle" value="Design Sprint Deposit" style="width:100%;margin:6px 0 10px">
+<label class="muted">Fixed amount (USD)</label><input class="field" id="blinkUsd" type="number" min="1" value="150" style="width:100%;margin-top:6px"></div>
+<div class="blink"><div class="muted">geckopay · Solana payment link · Live oracle</div><h3 id="blinkCardTitle" style="font-family:'Plus Jakarta Sans';margin:6px 0">Design Sprint Deposit</h3>
+<div class="muted">Receiver gets exact <b style="color:#fff" id="blinkCardUsd">$150.00 USDC</b> value.</div>
+<div class="quotes"><div>Pay SOL<b id="qSol">—</b></div><div>Pay USDC<b id="qUsdc">—</b></div><div>Pay BONK<b id="qBonk">—</b></div></div></div>
+<div class="search"><input id="blinkUrl" readonly><button id="copyBlink">Copy Blink</button></div>
+</section>
+<footer class="foot"><span><b>CoinGecko Data</b> · Solana onchain</span><span id="updatedAt">live</span></footer>
+</main></div></div>
+
+<div class="modal" id="modal"><div class="sheet"><div style="font-size:42px">🦎</div><h3 id="modalTitle">Review payment</h3><p class="muted" id="modalBody"></p>
+<button class="cta" id="copyPay">Copy payment link</button><button class="ghost" id="closeModal" style="margin-top:10px">Done</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { TICKERS, fetchReport, resolveInputLive, fmtUsd } from './src/agent.mjs?v=20261211g1';
+const $=id=>document.getElementById(id);
+const PAY=['SOL','USDC','JUP','BONK','SKR'];
+const reports={}; let selected='SOL', currency='USD', fx={USD:1,IDR:null,EUR:null}, simple={};
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)};
+const fmtQty=(q,s)=>q>=1e6?(q/1e6).toFixed(2)+'M':q>=1000?q.toLocaleString(undefined,{maximumFractionDigits:2}):q.toFixed(s==='USDC'?2:4);
+const fmtPrice=p=>p==null?'n/a':'$'+(p<0.01?p.toPrecision(3):p.toFixed(p<1?4:2));
+async function loadSimple(){
+  const t0=performance.now();
+  const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=solana,usd-coin,jupiter-exchange-solana,bonk&vs_currencies=usd,idr,eur&include_24hr_change=true',{headers:{accept:'application/json'},mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
+  if(!r.ok) throw new Error('CoinGecko simple price HTTP '+r.status);
+  simple=await r.json();
+  fx.IDR=simple.solana.idr/simple.solana.usd; fx.EUR=simple.solana.eur/simple.solana.usd;
+  const item=(s,id)=>{const c=simple[id].usd_24h_change;return `<span>${s} <b>${fmtPrice(simple[id].usd)}</b> <span class="${c>=0?'up':'down'}">${c>=0?'+':''}${c.toFixed(1)}%</span></span>`};
+  $('ticker').innerHTML='<span class="dot"></span>'+item('SOL','solana')+'<span>·</span>'+item('JUP','jupiter-exchange-solana')+'<span>·</span>'+item('BONK','bonk')+'<span>·</span><span>Live CoinGecko</span>';
+  $('xrayBody').innerHTML=`<code>GET api.coingecko.com/api/v3/simple/price</code> — ${Math.round(performance.now()-t0)}ms<br><code>GET api.geckoterminal.com/api/v2/networks/solana/tokens/{mint}/info + /pools</code><br>DexScreener/Jupiter only as labelled fallback if CoinGecko is unreachable. No API key in frontend.`;
+  $('updatedAt').textContent='updated '+new Date().toLocaleTimeString();
+}
+async function loadReports(){
+  await Promise.all(PAY.map(async s=>{try{reports[s]=await fetchReport(TICKERS[s])}catch(e){reports[s]={error:e.message,symbol:s}}}));
+  renderTokens(); recalc(); renderSkr(); blink();
+}
+function renderTokens(){
+  $('tokenGrid').innerHTML=PAY.map(s=>{const r=reports[s];const img=r?.imageUrl?`<img src="${r.imageUrl}" alt="${s} logo" loading="lazy">`:`<span style="width:26px;height:26px;border-radius:50%;background:#1e293b;display:grid;place-items:center">${s[0]}</span>`;
+  return `<button class="tok ${s===selected?'on':''}" data-sym="${s}">${img}${s}</button>`}).join('');
+  document.querySelectorAll('.tok').forEach(b=>b.onclick=()=>{selected=b.dataset.sym;renderTokens();recalc()});
+}
+function recalc(){
+  const usd=parseFloat($('usdInput').value)||0, r=reports[selected];
+  $('localHint').textContent=fx.IDR?'≈ Rp '+Math.round(usd*fx.IDR).toLocaleString('id-ID')+' IDR':'—';
+  if(!r||r.error||!r.priceUsd){$('verdictTitle').textContent='Live quote unavailable';$('verdictDesc').textContent=r?.error||'Retry in a moment.';$('payBtn').disabled=true;$('payBtn').textContent='Live quote unavailable';return}
+  const qty=usd/r.priceUsd, slip=r.liquidityUsd?Math.min(usd/r.liquidityUsd*100,99):null;
+  const warn=r.score<75||(slip!=null&&slip>1);
+  $('verdict').className='verdict'+(warn?' warn':'');
+  $('verdictTitle').textContent=`${r.verdict} · ${r.score}/100 safety`;
+  $('verdictDesc').textContent=`${r.liveSource} onchain confirms ${fmtUsd(r.liquidityUsd)} deepest-pool liquidity. Estimated price impact ${slip==null?'n/a':slip.toFixed(2)+'%'} for this bill. Mint authority ${r.mintAuthority==null?'n/a':r.mintAuthority?'ACTIVE':'revoked'}, freeze ${r.freezeAuthority==null?'n/a':r.freezeAuthority?'ACTIVE':'revoked'}.`;
+  $('tokenMeta').textContent=`${r.name} · live ${fmtPrice(r.priceUsd)} · source ${r.liveSource}`;
+  $('exactAmount').textContent=`${fmtQty(qty,selected)} ${selected}`;
+  $('unitRate').textContent=`1 ${selected} = ${fmtPrice(r.priceUsd)} via CoinGecko`;
+  $('payBtn').disabled=false;$('payBtn').textContent=`Review $${usd.toFixed(2)} with ${fmtQty(qty,selected)} ${selected}`;
+}
+function reportHtml(r){
+  const cls=r.score>=75?'':r.score>=45?'warn':'bad';
+  return `<div class="result">${r.imageUrl?`<img src="${r.imageUrl}" alt="${r.symbol} logo">`:''}<div><b>${r.name} (${r.symbol})</b> <span class="badge ${cls}">${r.verdict} · ${r.score}/100</span><div class="muted">${r.address.slice(0,6)}…${r.address.slice(-4)} · Solana mainnet · ${r.liveSource}</div></div><div style="margin-left:auto;text-align:right"><b>${fmtPrice(r.priceUsd)}</b><div class="muted">live</div></div></div>
+  <div class="grid2"><div class="mini">DEX pool liquidity<b>${fmtUsd(r.liquidityUsd)}</b></div><div class="mini">Top-10 holders<b>${r.top10HolderPct==null?'n/a':r.top10HolderPct.toFixed(1)+'%'}</b></div>
+  <div class="mini">Mint authority<b>${r.mintAuthority==null?'n/a':r.mintAuthority?'ACTIVE':'Revoked'}</b></div><div class="mini">Freeze authority<b>${r.freezeAuthority==null?'n/a':r.freezeAuthority?'ACTIVE':'Revoked'}</b></div></div>
+  <p class="muted">${r.flags.length?r.flags.map(f=>'⚠ '+f).join('<br>'):'✓ No red flags from live checks.'}</p>`;
+}
+async function lookup(){
+  const q=$('lookupInput').value.trim(); if(!q)return;
+  $('lookupResult').textContent='Checking live CoinGecko data…';
+  try{const res=await resolveInputLive(q); if(!res)throw new Error('No Solana token found for that search.');
+    $('lookupResult').innerHTML=reportHtml(await fetchReport(res.address));
+  }catch(e){$('lookupResult').textContent=e.message}
+}
+function renderSkr(){const r=reports.SKR; if(r&&!r.error)$('skrCard').innerHTML=reportHtml(r)}
+function blink(){
+  const usd=parseFloat($('blinkUsd').value)||0;
+  $('blinkCardTitle').textContent=$('blinkTitle').value||'Payment Request';
+  $('blinkCardUsd').textContent='$'+usd.toFixed(2)+' USDC';
+  const q=s=>reports[s]?.priceUsd?fmtQty(usd/reports[s].priceUsd,s)+' '+s:'—';
+  $('qSol').textContent=q('SOL');$('qUsdc').textContent=q('USDC');$('qBonk').textContent=q('BONK');
+  const u=new URL(location.href);u.searchParams.set('pay',usd);u.searchParams.set('title',$('blinkTitle').value);
+  $('blinkUrl').value=u.toString();
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['pay','health','blink'].forEach(t=>$('view-'+t).hidden=t!==b.dataset.tab);
+});
+document.querySelectorAll('[data-bill]').forEach(b=>b.onclick=()=>{$('usdInput').value=b.dataset.bill;$('merchantTitle').textContent=b.dataset.title;recalc()});
+$('usdInput').oninput=recalc;$('lookupBtn').onclick=lookup;
+$('lookupInput').onkeydown=e=>{if(e.key==='Enter')lookup()};
+$('blinkTitle').oninput=blink;$('blinkUsd').oninput=blink;
+$('copyBlink').onclick=async()=>{await navigator.clipboard.writeText($('blinkUrl').value);toast('Blink link copied')};
+$('xrayBtn').onclick=()=>$('drawer').classList.toggle('open');
+$('currencyBtn').onclick=()=>{currency=currency==='USD'?'IDR':currency==='IDR'?'EUR':'USD';
+  $('currencyBtn').textContent=currency==='USD'?'USD $':currency==='IDR'?'IDR Rp':'EUR €';
+  const usd=parseFloat($('usdInput').value)||0;
+  $('localHint').textContent=currency==='USD'&&fx.IDR?'≈ Rp '+Math.round(usd*fx.IDR).toLocaleString('id-ID')+' IDR':currency==='IDR'&&fx.IDR?'≈ Rp '+Math.round(usd*fx.IDR).toLocaleString('id-ID'):currency==='EUR'&&fx.EUR?'≈ €'+(usd*fx.EUR).toFixed(2):'—';};
+$('payBtn').onclick=()=>{const usd=parseFloat($('usdInput').value)||0,r=reports[selected];
+  $('modalBody').textContent=`Pay $${usd.toFixed(2)} (${$('merchantTitle').textContent}) with ${$('exactAmount').textContent} at the live CoinGecko rate. Safety ${r.score}/100, liquidity ${fmtUsd(r.liquidityUsd)}. This is a quote review — no transaction is signed or sent.`;
+  $('modal').classList.add('open')};
+$('closeModal').onclick=()=>$('modal').classList.remove('open');
+$('copyPay').onclick=async()=>{const u=new URL(location.href);u.searchParams.set('pay',$('usdInput').value);u.searchParams.set('title',$('merchantTitle').textContent);await navigator.clipboard.writeText(u.toString());toast('Payment link copied')};
+$('walletBtn').onclick=async()=>{
+  const p=window.solana;
+  if(!p?.isPhantom){toast('Phantom not found in this browser — open GeckoPay in Phantom or install it');return}
+  try{const res=await p.connect();const addr=res.publicKey.toString();
+    $('walletBtn').textContent=addr.slice(0,4)+'…'+addr.slice(-4);
+    const rpc=await fetch('https://api.mainnet-beta.solana.com',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getBalance',params:[addr]})}).then(r=>r.json());
+    const sol=(rpc.result?.value??0)/1e9;
+    $('walletInfo').innerHTML=`Connected <b style="color:#fff">${addr.slice(0,6)}…${addr.slice(-4)}</b> · live balance <b style="color:#fff">${sol.toFixed(4)} SOL</b>${reports.SOL?.priceUsd?' ≈ $'+(sol*reports.SOL.priceUsd).toFixed(2):''}. Read-only.`;
+    toast('Wallet connected');
+  }catch(e){toast('Wallet connect cancelled')}
+};
+const params=new URLSearchParams(location.search);
+if(params.get('pay'))$('usdInput').value=params.get('pay');
+if(params.get('title'))$('merchantTitle').textContent=params.get('title');
+loadSimple().catch(e=>{$('ticker').textContent='CoinGecko rates unavailable — '+e.message}).finally(()=>{recalc();blink()});
+loadReports().then(()=>lookup());
+</script></body></html>
